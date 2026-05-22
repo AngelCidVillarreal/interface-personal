@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURROS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --cyber-yellow: #fcee0a;
+            --cyber-dark: #08080a;
+            --cyber-gray: #121316;
+            --cyber-gray-light: #1c1e24;
+            --cyber-neon-green: #00ff66;
+            --cyber-neon-blue: #00f0ff;
+            --cyber-text: #ffffff;
+            --cyber-text-dark: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        body {
+            background-color: var(--cyber-dark);
+            color: var(--cyber-text);
+            background-image: 
+                linear-gradient(rgba(252, 238, 10, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(252, 238, 10, 0.015) 1px, transparent 1px);
+            background-size: 25px 25px;
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            border: 3px solid var(--cyber-yellow);
+            background: var(--cyber-gray);
+            padding: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            clip-path: polygon(0 0, 96% 0, 100% 40%, 100% 100%, 4% 100%, 0 60%);
+            box-shadow: 0 0 20px rgba(252, 238, 10, 0.15);
+        }
+
+        .hud-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: var(--cyber-yellow);
+            font-size: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px #000;
+        }
+
+        .netrunner-data {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 2px;
+            font-weight: bold;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .netrunner-data span {
+            border-left: 3px solid var(--cyber-yellow);
+            padding-left: 8px;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 992px) {
+            .grid-layout {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        /* --- TERMINALES DE DECORACIÓN --- */
+        .terminal-decor {
+            font-family: 'Share Tech Mono', monospace;
+            background: #000;
+            border: 1px solid #222;
+            color: var(--cyber-neon-green);
+            padding: 10px;
+            font-size: 0.75rem;
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .terminal-decor::before {
+            content: "SYSTEM_LOG //";
+            display: block;
+            color: var(--cyber-yellow);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        /* --- PANELES --- */
+        .cyber-panel {
+            background: var(--cyber-gray);
+            border: 2px solid var(--cyber-yellow);
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--cyber-yellow);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--cyber-yellow);
+            padding-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* --- FORMULARIO --- */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--cyber-yellow);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"], textarea, select, input[type="file"] {
+            width: 100%;
+            background: var(--cyber-gray-light);
+            border: 1px solid #333;
+            color: #fff;
+            padding: 10px;
+            font-size: 1rem;
+            border-left: 3px solid var(--cyber-yellow);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--cyber-neon-blue);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Estilos de Subtareas en Formulario */
+        .subtask-builder {
+            background: #090a0c;
+            padding: 10px;
+            border: 1px dashed #444;
+            margin-top: 10px;
+        }
+        .subtask-entry {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .subtask-entry input {
+            flex: 1;
+            padding: 5px;
+            font-size: 0.9rem;
+        }
+        .subtask-entry select {
+            width: 110px;
+            padding: 5px;
+            font-size: 0.8rem;
+        }
+
+        .add-sub-btn {
+            background: #222;
+            color: var(--cyber-yellow);
+            border: 1px solid var(--cyber-yellow);
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .cyber-btn {
+            width: 100%;
+            background: var(--cyber-yellow);
+            color: var(--cyber-text-dark);
+            border: none;
+            padding: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 2px;
+            clip-path: polygon(0 0, 92% 0, 100% 35%, 100% 100%, 8% 100%, 0 65%);
+            margin-top: 15px;
+        }
+
+        .cyber-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        /* --- DASHBOARD DE TAREAS --- */
+        .task-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .task-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+        }
+
+        .task-card {
+            background: #090a0d;
+            border: 1px solid #2a2c33;
+            border-top: 4px solid var(--cyber-yellow);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .task-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--cyber-yellow);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .task-desc {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 12px;
+        }
+
+        /* Adjuntos de imagen */
+        .task-img {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            border: 1px solid #333;
+            margin-bottom: 12px;
+        }
+
+        /* --- SISTEMA DE CONDICIONES / SUBTAREAS --- */
+        .subtasks-list {
+            list-style: none;
+            background: var(--cyber-gray);
+            padding: 10px;
+            margin-bottom: 15px;
+            border-left: 2px solid #333;
+        }
+
+        .subtask-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .subtask-item.completed span {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 1px 4px;
+            font-weight: bold;
+        }
+        .badge.req { background: rgba(255, 0, 85, 0.2); color: #ff0055; border: 1px solid #ff0055; }
+        .badge.opt { background: rgba(0, 240, 255, 0.2); color: var(--cyber-neon-blue); border: 1px solid var(--cyber-neon-blue); }
+
+        /* --- BARRA DE PROGRESO --- */
+        .progress-container {
+            margin-bottom: 15px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--cyber-neon-blue);
+            font-family: 'Share Tech Mono', monospace;
+            margin-bottom: 4px;
+        }
+        .progress-bar-bg {
+            background: #222;
+            height: 8px;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar-fill {
+            background: var(--cyber-neon-blue);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 8px var(--cyber-neon-blue);
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #222;
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        .delete-btn {
+            background: none;
+            border: 1px solid #ff0055;
+            color: #ff0055;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .delete-btn:hover {
+            background: #ff0055;
+            color: #fff;
+        }
+
+        .empty-msg {
+            color: #444;
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 40px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hud-title">CYBER_NET // TASKS</div>
+        <div class="netrunner-data">
+            <span>USER: AECIDVILLARREAL:C</span>
+            <span>NODE: MON/NL/MEX/</span>
+            <span>DOM: 07/02/2005</span>
+            <span>SECURE_LINE: ACTIVE</span>
+        </div>
+    </header>
+
+    <div class="grid-layout">
+        
+        <aside>
+            <div class="terminal-decor" id="term-1"></div>
+
+            <div class="cyber-panel">
+                <h2 class="panel-title">Subir Misión</h2>
+                <form id="cyber-form">
+                    <div class="input-group">
+                        <label>Nombre del Contrato</label>
+                        <input type="text" id="task-title" placeholder="Ej. Recuperar chip corporativo" required autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Especificaciones</label>
+                        <textarea id="task-desc" placeholder="Detalles de la operación..." required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Material Visual (Opcional)</label>
+                        <input type="file" id="task-file" accept="image/*">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Condiciones / Objetivos</label>
+                        <div class="subtask-builder">
+                            <div id="subtask-entries-container">
+                                </div>
+                            <button type="button" class="add-sub-btn" id="add-sub-row-btn">+ Añadir Condición</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cyber-btn">Inyectar en Memoria</button>
+                </form>
+            </div>
+
+            <div class="terminal-decor" style="margin-top:15px; color:var(--cyber-neon-blue);" id="term-2"></div>
+        </aside>
+
+        <main class="cyber-panel">
+            <h2 class="panel-title">Tablero de Operaciones HIKARI</h2>
+            <div id="tasks-holder" class="task-grid">
+                </div>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cyberForm = document.getElementById('cyber-form');
+            const tasksHolder = document.getElementById('tasks-holder');
+            const addSubRowBtn = document.getElementById('add-sub-row-btn');
+            const subtaskEntriesContainer = document.getElementById('subtask-entries-container');
+
+            let database = JSON.parse(localStorage.getItem('cyber_grid_tasks')) || [];
+
+            // Efecto de código corriendo en las terminales decorativas
+            setInterval(() => {
+                document.getElementById('term-1').innerText = `HEX_dump: 0x${Math.random().toString(16).substr(2, 8).toUpperCase()}... OK\nLOAD_BLOCK: [${Math.floor(Math.random()*100)}%]\nSYS_STATUS: STABLE_KERN\nNET_TRACE: TRAPPED_BY_ICE`;
+                document.getElementById('term-2').innerText = `PING: ${Math.floor(Math.random()*40)+12}ms\nBYPASSING_ARASAKA_FIREWALL...\nPORT_OPEN: 8080 -> REDIRECT\nBYTES_IN: ${Math.floor(Math.random()*10000)}kb/s`;
+            }, 800);
+
+            // Añadir fila de condición/subtarea en el formulario
+            function addSubtaskRow() {
+                const row = document.createElement('div');
+                row.className = 'subtask-entry';
+                row.innerHTML = `
+                    <input type="text" placeholder="Condición o Subtarea" required>
+                    <select>
+                        <option value="requisito">Requisito</option>
+                        <option value="opcional">Opcional</option>
+                    </select>
+                `;
+                subtaskEntriesContainer.appendChild(row);
+            }
+            
+            // Iniciar con una fila por defecto
+            addSubtaskRow();
+            addSubRowBtn.addEventListener('click', addSubtaskRow);
+
+            // Guardar cambios
+            function save() {
+                localStorage.setItem('cyber_grid_tasks', JSON.stringify(database));
+            }
+
+            // Renderizar la lista de misiones
+            function render() {
+                tasksHolder.innerHTML = '';
+                if(database.length === 0) {
+                    tasksHolder.innerHTML = '<p class="empty-msg">[ ERROR: NO HAY ARCHIVOS ASIGNADOS EN EL DASHBOARD ]</p>';
+                    return;
+                }
+
+                database.forEach((task, tIndex) => {
+                    const card = document.createElement('div');
+                    card.className = 'task-card';
+
+                    // Calcular Progreso
+                    const totalSub = task.subtasks.length;
+                    const doneSub = task.subtasks.filter(s => s.done).length;
+                    const percent = totalSub > 0 ? Math.round((doneSub / totalSub) * 100) : 0;
+
+                    // Procesar lista de subtareas en HTML
+                    let subsHtml = '';
+                    task.subtasks.forEach((sub, sIndex) => {
+                        subsHtml += `
+                            <li class="subtask-item ${sub.done ? 'completed' : ''}">
+                                <input type="checkbox" ${sub.done ? 'checked' : ''} onchange="toggleSub(${tIndex}, ${sIndex})">
+                                <span class="badge ${sub.type === 'requisito' ? 'req' : 'opt'}">${sub.type === 'requisito' ? 'REQ' : 'OPT'}</span>
+                                <span>${escapeHTML(sub.text)}</span>
+                            </li>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div>
+                            <h3 class="task-title">${escapeHTML(task.title)}</h3>
+                            <p class="task-desc">${escapeHTML(task.desc)}</p>
+                            ${task.img ? `<img src="${task.img}" class="task-img" alt="Intel">` : ''}
+                            
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>PROGRESS_BAR</span>
+                                    <span>${percent}%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: ${percent}%"></div>
+                                </div>
+                            </div>
+
+                            <ul class="subtasks-list">
+                                ${subsHtml || '<li style="font-size:0.8rem; color:#444;">[ SIN CONDICIONES ADICIONALES ]</li>'}
+                            </ul>
+                        </div>
+                        <div class="task-footer">
+                            <button class="delete-btn" onclick="removeTask(${tIndex})">Purgar</button>
+                        </div>
+                    `;
+                    tasksHolder.appendChild(card);
+                });
+            }
+
+            // Procesar envío de formulario
+            cyberForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const title = document.getElementById('task-title').value;
+                const desc = document.getElementById('task-desc').value;
+                const fileInput = document.getElementById('task-file');
+
+                // Recopilar Subtareas
+                const subtaskRows = subtaskEntriesContainer.querySelectorAll('.subtask-entry');
+                let subtasks = [];
+                subtaskRows.forEach(row => {
+                    const text = row.querySelector('input').value;
+                    const type = row.querySelector('select').value;
+                    if(text.trim() !== "") {
+                        subtasks.push({ text, type, done: false });
+                    }
+                });
+
+                const addNewTask = (imgBase64 = null) => {
+                    database.push({ title, desc, img: imgBase64, subtasks });
+                    save();
+                    render();
+                    cyberForm.reset();
+                    subtaskEntriesContainer.innerHTML = '';
+                    addSubtaskRow(); // Resetear a una sola fila limpia
+                };
+
+                // Si hay imagen se convierte a Base64 para guardarla localmente
+                if(fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        addNewTask(e.target.result);
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    addNewTask();
+                }
+            });
+
+            // Cambiar estado de una subtarea
+            window.toggleSub = function(tIndex, sIndex) {
+                database[tIndex].subtasks[sIndex].done = !database[tIndex].subtasks[sIndex].done;
+                save();
+                render();
+            };
+
+            // Eliminar una tarea completa
+            window.removeTask = function(index) {
+                database.splice(index, 1);
+                save();
+                render();
+            };
+
+            function escapeHTML(str) {
+                return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+            }
+
+            render();
+        });
+    </script>
+</body>
+</html>
